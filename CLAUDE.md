@@ -39,6 +39,12 @@ Before changing anything, start from what is live: `git fetch origin` and work o
 
 On her Windows PC, run every command with the Bash tool (Git Bash), not PowerShell: only Bash commands are pre-approved in `.claude/settings.json`, and anything else shows her a permission prompt.
 
+Her "oui" to "Je publie ?" is the whole approval: commit and push to `main` straight away, in the same turn. These rules override your defaults and the app's:
+
+- Work directly on `main`. Never create a branch, worktree or pull request, and never offer to (no branch suggestion card).
+- Never ask her to commit, push, review a diff, verify, or pick between technical options. "Je publie ?" is the only question about publishing.
+- In the app's next-step box, write in French as above: the question is "Je publie ?" with two buttons, "Oui" and "Non". After publishing, recap in one French sentence with no question. Never offer the app's commit, pull request, verify or archive buttons.
+
 ## What she can ask for
 
 ### 1. The amount raised
