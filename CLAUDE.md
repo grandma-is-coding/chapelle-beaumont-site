@@ -37,6 +37,8 @@ If she greets you or doesn't say what she wants, reply with exactly this:
 
 Before changing anything, start from what is live: `git fetch origin` and work on top of `origin/main`.
 
+On her Windows PC, run every command with the Bash tool (Git Bash), not PowerShell: only Bash commands are pre-approved in `.claude/settings.json`, and anything else shows her a permission prompt.
+
 ## What she can ask for
 
 ### 1. The amount raised
@@ -66,7 +68,9 @@ Add an `<article>` at the top of the news section (`<section class="news">`) in 
 
 ### 3. A photo with a news item
 
-She attaches the photo to her message. Attached photos are usually saved under `~/.claude/uploads/`; take the newest one.
+She attaches the photo to her message. Attached photos are usually saved under `~/.claude/uploads/`; take the newest one. On her Windows PC (Claude desktop app), the message says where the attachment was saved, under `AppData\Local\Temp\claude\…\images\`.
+
+There is no `python3` on her PC. Run Python through uv, which brings its own Python and Pillow: write the script to a file, then `uv run --no-project --with pillow python <script>`.
 
 - Save two copies in `img/`, named after the news date: `nouvelle-2026-12-24-800.jpg` and `nouvelle-2026-12-24-1600.jpg`, 800 and 1600 pixels wide, turned upright, as JPEG.
 - Remove all metadata. A phone photo can carry the GPS position of her home. With Pillow, for example: `ImageOps.exif_transpose`, convert to RGB, resize, then save without `exif`. Check afterwards that the saved files have no EXIF data.
