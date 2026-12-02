@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash(git *)", "Bash(gh api *)", "Bash(uv run *)", "Bash(python3 *)", "Bash(ls *)", "Bash(cp *)", "Bash(mkdir *)", "Bash(date *)", "Bash(curl *)", "Bash(sleep *)"]
+  }
+}

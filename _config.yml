@@ -1,0 +1,2 @@
+# GitHub Pages: keep the instructions for Claude off the website.
+exclude: [CLAUDE.md]
