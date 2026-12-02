@@ -83,13 +83,13 @@ h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.1; letter-spacing: 
 .wordmark { font-family: var(--serif); font-size: 1.4rem; letter-spacing: -0.01em; text-decoration: none; margin-right: auto; }
 .links, .langs { display: flex; gap: 22px; }
 .langs { gap: 12px; font-size: 1rem; }
-.links a, .langs a { text-decoration: none; }
+.links a, .langs a { text-decoration: none; white-space: nowrap; }
 .langs [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .links a:hover, .langs a:hover { text-decoration: underline; }
 }
-@media (max-width: 899px) { .top .btn-small { display: none; } }
-@media (max-width: 1079px) { .links { display: none; } }
+@media (max-width: 1079px) { .top .btn-small { display: none; } }
+@media (max-width: 879px) { .links { display: none; } }
 
 /* Buttons */
 .btn {
