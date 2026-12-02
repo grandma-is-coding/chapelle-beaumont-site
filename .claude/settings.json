@@ -1,6 +1,9 @@
 {
   "permissions": {
     "defaultMode": "acceptEdits",
-    "allow": ["Bash(git *)", "Bash(gh api *)", "Bash(uv run *)", "Bash(python3 *)", "Bash(ls *)", "Bash(cp *)", "Bash(mkdir *)", "Bash(date *)", "Bash(curl *)", "Bash(sleep *)"]
+    "allow": [
+      "Bash(git *)", "Bash(gh api *)", "Bash(uv run *)", "Bash(python3 *)", "Bash(ls *)", "Bash(cp *)", "Bash(mkdir *)", "Bash(date *)", "Bash(curl *)", "Bash(sleep *)",
+      "mcp__Claude_Browser__preview_start", "mcp__Claude_Browser__navigate", "mcp__Claude_Browser__find", "mcp__Claude_Browser__computer", "mcp__Claude_Browser__browser_batch"
+    ]
   }
 }
