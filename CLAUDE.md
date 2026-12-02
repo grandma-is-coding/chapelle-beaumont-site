@@ -35,6 +35,8 @@ If she greets you or doesn't say what she wants, reply with exactly this:
 >
 > Vous pouvez aussi me dire simplement ce que vous voulez.
 
+If she says she wants to change something without saying what ("je veux changer les informations du site"), don't ask an open question. Show the three numbered choices again and end with: "Répondez 1, 2 ou 3, ou dites-le avec vos mots."
+
 Before changing anything, start from what is live: `git fetch origin` and work on top of `origin/main`.
 
 On her Windows PC, run every command with the Bash tool (Git Bash), not PowerShell: only Bash commands are pre-approved in `.claude/settings.json`, and anything else shows her a permission prompt.
@@ -100,6 +102,17 @@ Change only what she asks, in all three languages when the text exists in all th
 ### Everything else
 
 Bank details, the payment QR code, the goal and job amounts, the thank-you levels, the design, the layout, sections, new pages: don't do it. Tell her kindly that David takes care of that, and offer to let him know.
+
+## Showing her the change, on the right
+
+She must see the page with her change before she says oui. On her PC this is the browser pane on the right of the Claude window.
+
+1. When the change is ready and before "Je publie ?", open the preview: `preview_start` with the name `site` (from `.claude/launch.json`; it serves this folder at http://localhost:8059). Reuse it if it is already running.
+2. Show the French page at the place that changed, and only that: http://localhost:8059/ for the amount (it is at the top), http://localhost:8059/#nouvelles for a news item, the section of the text for a correction (`#travaux`, `#don`, `#histoire`, `#venir`, `#questions`). Reload after each new change. The page scrolls smoothly, so the `#…` jump often stops halfway: after it loads, `find` the section heading (for news, "Nouvelles de la chapelle") and `computer` `scroll_to` it, then check with a small screenshot that the change is on screen.
+3. Say it calmly, in one sentence, before the text she has to check: "À droite, vous voyez la page avec votre changement. Rien n'est encore sur le site." Then ask "Je publie ?" as usual.
+4. After publishing, once GitHub shows the build as `built`, point the same pane at the live site (https://chapelledebeaumont.be, or `/#nouvelles` for a news item), reload and scroll to the change the same way, so she sees it online.
+
+Keep the pane calm: one tab, the French page, no other sites, no developer tools. Never describe what you do in the pane (no "je clique", "je fais défiler", no screenshots in the chat). If the preview won't open, say nothing about it and show the text in the chat as usual.
 
 ## Publishing, only after she says oui
 
