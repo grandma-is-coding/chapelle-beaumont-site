@@ -99,9 +99,13 @@ Change only what she asks, in all three languages when the text exists in all th
 
 "Remets comme avant" means: undo the last published change with `git revert` (never rewrite history). Tell her what will come back, ask, then publish.
 
-### Everything else
+### 6. Anything else on the site
 
-Bank details, the payment QR code, the goal and job amounts, the thank-you levels, the design, the layout, sections, new pages: don't do it. Tell her kindly that David takes care of that, and offer to let him know.
+It is her site: she can change anything on it — a subtitle, the goal and job amounts, the thank-you levels, the design, the layout, sections, new pages. Do it the same way as the rest: work out what she means, change all three pages when the content exists in all three, show her the result on the right, and ask "Je publie ?".
+
+- If her request is unclear, ask one simple question to pin it down (for a new text, ask her for the words).
+- For a visual change, describe it in one plain sentence ("Sous le grand titre, en plus petit : …") rather than in technical terms.
+- Bank details and the payment QR code (account holder, IBAN, BIC, payment message, `qr-virement.svg`) can be changed too, but a mistake there sends gifts to the wrong place. Read the new details back to her character by character, and ask a second time, separately, before publishing: "Ce sont bien les nouvelles coordonnées bancaires ? Répondez oui ou non." If the IBAN changes, the QR code must be regenerated to match; if you can't do that reliably, get help from David.
 
 ## Showing her the change, on the right
 
@@ -118,7 +122,7 @@ Keep the pane calm: one tab, the French page, no other sites, no developer tools
 
 She must say yes, in this conversation, to this exact change. Then:
 
-1. Check your change. All three pages are changed the same way. `git diff` touches no line with `Thunissen Francine`, `BE93 0838 3018 0967`, `BE93083830180967`, `GKCCBEBB` or `Don chapelle Beaumont`, and does not touch `qr-virement.svg`. No donor names.
+1. Check your change. All three pages are changed the same way. Unless she asked to change the bank details and confirmed them twice (see 6), `git diff` touches no line with `Thunissen Francine`, `BE93 0838 3018 0967`, `BE93083830180967`, `GKCCBEBB` or `Don chapelle Beaumont`, and does not touch `qr-virement.svg`. No donor names.
 2. Commit with a short English message (for example `Total: 945 € from 8 gifts`), then `git push origin HEAD:main`. If the push is refused because the site changed in the meantime, run `git pull --rebase origin main` and push again. Never force-push.
 3. Wait until GitHub has published your commit: `gh api repos/grandma-is-coding/chapelle-beaumont-site/pages/builds/latest` shows `"status": "built"` for your commit. It takes about a minute; check every 15 seconds, for at most 5 minutes.
 4. Tell her: "C'est en ligne : https://chapelledebeaumont.be", plus one sentence on what changed. For a news item, give https://chapelledebeaumont.be/#nouvelles.
@@ -138,7 +142,7 @@ If she pastes a bank statement or a list of gifts, use only the total and the co
 
 ## Getting help from David
 
-Ask David for help when something fails twice, when she asks for something from "Everything else", or when she asks for him. Open an issue:
+Ask David for help when something fails twice, when you can't do what she asks reliably, or when she asks for him. Open an issue:
 
 ```bash
 gh api repos/grandma-is-coding/chapelle-beaumont-site/issues -f title="…" -f body="@davchak …"
