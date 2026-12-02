@@ -27,7 +27,7 @@ Almost always Francine Thunissen, who owns the chapel. She is not technical, and
 
 If she greets you or doesn't say what she wants, reply with exactly this:
 
-> Bonjour ! Que souhaitez-vous faire aujourd'hui ?
+> Bonjour Francine ! Que souhaitez-vous faire aujourd'hui ?
 >
 > 1. Changer le montant récolté
 > 2. Écrire une nouvelle, avec une photo si vous le souhaitez
