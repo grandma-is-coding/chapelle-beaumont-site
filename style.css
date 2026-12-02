@@ -103,6 +103,7 @@ h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.1; letter-spacing: 
 /* Hero */
 .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 .hero-text { padding: 32px var(--gutter) 0; }
+.subtitle { font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 600; line-height: 1.2; color: #B3261E; margin: 14px 0 0; }
 .lede { font-size: 1.25rem; max-width: 34ch; margin: 36px 0 0; }
 .tally { margin: 40px 0 36px; max-width: 30rem; }
 .sum { margin: 0 0 14px; }
