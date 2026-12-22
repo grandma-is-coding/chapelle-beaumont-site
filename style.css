@@ -88,7 +88,8 @@ h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.1; letter-spacing: 
 @media (hover: hover) and (pointer: fine) {
   .links a:hover, .langs a:hover { text-decoration: underline; }
 }
-@media (max-width: 1079px) { .top .btn-small { display: none; } }
+@media (max-width: 1119px) { .top .btn-small { display: none; } }
+@media (max-width: 969px) { .top { gap: 16px; } .links { gap: 14px; font-size: 1rem; } }
 @media (max-width: 879px) { .links { display: none; } }
 
 /* Buttons */
@@ -181,6 +182,30 @@ section.give { background: var(--field); margin-top: var(--gap); padding-bottom:
   .news article > :not(h3) { grid-column: 2; }
 }
 
+/* Photo album: a grid of photos; a click opens one large in a dialog (app.js) */
+.album { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+.album figure { margin: 0; }
+.album a { display: block; overflow: hidden; }
+.album img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.album figcaption { font-size: 1rem; margin-top: 10px; }
+@media (min-width: 900px) { .album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
+@media (hover: hover) and (pointer: fine) { .album a:hover img { transform: scale(1.03); } }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 16px var(--gutter); background: var(--ink); color: var(--ground); }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; }
+.viewer img { width: 100%; height: 100%; object-fit: contain; }
+.viewer p { margin: 0; text-align: center; }
+.viewer-close { justify-self: end; }
+.viewer-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+.viewer-bar p { grid-column: 1 / -1; grid-row: 1; }
+.viewer-bar .copy { justify-self: start; }
+.viewer-bar .copy:last-child { justify-self: end; }
+@media (min-width: 700px) {
+  .viewer-bar { grid-template-columns: 10rem minmax(0, 1fr) 10rem; }
+  .viewer-bar p { grid-column: 2; }
+  .viewer-bar .copy { grid-row: 1; }
+}
+html:has(.viewer[open]) { overflow: hidden; }
+
 /* Story */
 .story-grid { display: grid; gap: 40px; }
 .story-text p { max-width: 58ch; margin: 0 0 1em; }
@@ -213,5 +238,5 @@ section.visit { padding-left: 0; padding-right: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bar::after { transition: none; }
+  .bar::after, .album img { transition: none; }
 }

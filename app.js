@@ -88,8 +88,57 @@ function visits() {
     .catch(() => {})
 }
 
+// Photo album: a click shows the photo large, with previous / next. Without JavaScript the link opens the photo itself.
+function album() {
+  const box = document.querySelector('[data-album]')
+  if (!box || !window.HTMLDialogElement) return
+  const figures = [...box.querySelectorAll('figure')]
+  const make = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text })
+  const button = (className, text, onClick) => {
+    const el = make('button', className, text)
+    el.type = 'button'
+    el.addEventListener('click', onClick)
+    return el
+  }
+
+  let at = 0
+  const viewer = make('dialog', 'viewer')
+  const img = make('img', '')
+  const caption = make('p', '')
+  caption.setAttribute('aria-live', 'polite')
+  const show = i => {
+    at = (i + figures.length) % figures.length
+    const link = figures[at].querySelector('a')
+    img.src = link.href
+    img.alt = link.querySelector('img').alt
+    caption.textContent = figures[at].querySelector('figcaption').textContent
+  }
+
+  const bar = make('div', 'viewer-bar')
+  bar.append(
+    button('copy', `← ${box.dataset.prev}`, () => show(at - 1)),
+    caption,
+    button('copy', `${box.dataset.next} →`, () => show(at + 1)),
+  )
+  viewer.append(button('copy viewer-close', box.dataset.close, () => viewer.close()), img, bar)
+  viewer.setAttribute('aria-label', document.getElementById(box.closest('section').getAttribute('aria-labelledby')).textContent)
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(at - 1)
+    if (e.key === 'ArrowRight') show(at + 1)
+  })
+  document.body.append(viewer)
+
+  figures.forEach((figure, i) => figure.querySelector('a').addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return
+    e.preventDefault()
+    show(i)
+    viewer.showModal()
+  }))
+}
+
 function init() {
   visits()
+  album()
   const b = document.body.dataset
   const baked = { total: Number(b.lastTotal) || 0, count: Number(b.lastCount) || 0, date: b.lastDate || '' }
   // #demo previews the page with sample numbers; nothing else reads it.
