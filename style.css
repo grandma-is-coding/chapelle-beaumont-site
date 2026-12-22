@@ -231,6 +231,10 @@ section.visit { padding-left: 0; padding-right: 0; }
 /* Footer */
 .foot { margin-top: var(--gap); background: var(--ink); color: var(--ground); padding: 56px var(--gutter) 36px; }
 .foot-name { font-family: var(--serif); font-size: clamp(2.6rem, 10vw, 9rem); line-height: 0.95; letter-spacing: -0.035em; margin: 0 0 40px; }
+.social { display: flex; gap: 10px; margin: -6px 0 28px -6px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; }
+.social svg { width: 32px; height: 32px; }
+@media (hover: hover) and (pointer: fine) { .social a:hover { color: var(--flame); } }
 .foot-row { display: grid; gap: 10px; font-size: 1rem; }
 .foot-row p { margin: 0; }
 .foot-row .visits { grid-column: 1 / -1; }
