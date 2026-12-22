@@ -63,7 +63,33 @@ function render({ total, count, date }) {
   })
 }
 
+// Visit counter in the footer, kept by a free outside service (abacus.jasoncameron.dev): no cookie, nothing stored in the browser.
+// One visit = one arrival on the live site. Reloads, going back and moving between our own pages only read the number,
+// and so does a local preview. The line stays hidden if the service doesn't answer.
+const VISITS = 'https://abacus.jasoncameron.dev'
+const VISITS_KEY = 'v7m4t2qz9/visites'
+
+function visits() {
+  const line = document.querySelector('[data-visits]')
+  if (!line) return
+  const nav = performance.getEntriesByType('navigation')[0]
+  const arrival = location.hostname === 'chapelledebeaumont.be'
+    && (!nav || nav.type === 'navigate')
+    && !document.referrer.startsWith(location.origin + '/')
+  fetch(`${VISITS}/${arrival ? 'hit' : 'get'}/${VISITS_KEY}`, { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(6000) })
+    .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then(({ value }) => {
+      if (!Number.isInteger(value) || value < 1) return
+      const label = line.querySelector('[data-visits-label]')
+      line.querySelector('[data-visits-count]').textContent = new Intl.NumberFormat(document.documentElement.lang).format(value).replace(/\u202f/g, '\u00a0')
+      label.textContent = value === 1 ? label.dataset.one : label.dataset.many
+      line.hidden = false
+    })
+    .catch(() => {})
+}
+
 function init() {
+  visits()
   const b = document.body.dataset
   const baked = { total: Number(b.lastTotal) || 0, count: Number(b.lastCount) || 0, date: b.lastDate || '' }
   // #demo previews the page with sample numbers; nothing else reads it.
