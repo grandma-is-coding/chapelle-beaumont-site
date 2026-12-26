@@ -206,6 +206,11 @@ section.give { background: var(--field); margin-top: var(--gap); padding-bottom:
 }
 html:has(.viewer[open]) { overflow: hidden; }
 
+/* A film under the album */
+.film { margin: 40px 0 0; max-width: 24rem; scroll-margin-top: 24px; }
+.film video { display: block; width: 100%; height: auto; background: var(--ink); }
+.film figcaption { font-size: 1rem; margin-top: 10px; }
+
 /* Story */
 .story-grid { display: grid; gap: 40px; }
 .story-text p { max-width: 58ch; margin: 0 0 1em; }
